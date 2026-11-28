@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { API_URL } from "./config";
 import { authFetch } from "./api";
 
-const Transactions = ({ setPage }) => {
+const Transactions = () => {
   const [transactions, setTransactions] = useState([]);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
   const [loading, setLoading] = useState(true);
@@ -11,6 +11,7 @@ const Transactions = ({ setPage }) => {
     const fetchAndProcess = async () => {
       try {
         const res = await authFetch(`${API_URL}/api/loans`);
+        if (!res.ok) return;
         const loans = await res.json();
 
         if (Array.isArray(loans)) {

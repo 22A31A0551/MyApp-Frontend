@@ -35,7 +35,7 @@ function Navbar({ setShowLogin, isLoggedIn, setIsLoggedIn, setUserRole, userRole
 
     const fetchExpiringLoans = () => {
       authFetch(`${API_URL}/api/loans/expiring`)
-        .then(res => res.json())
+        .then(res => (res.ok ? res.json() : []))
         .then(data => {
           if (Array.isArray(data)) {
             if (userRole === "admin") {
@@ -56,7 +56,7 @@ function Navbar({ setShowLogin, isLoggedIn, setIsLoggedIn, setUserRole, userRole
     fetchExpiringLoans();
     const interval = setInterval(fetchExpiringLoans, 5000);
     return () => clearInterval(interval);
-  }, [isLoggedIn]);
+  }, [isLoggedIn, userRole, userPhone]);
 
 
   useEffect(() => {
@@ -64,7 +64,7 @@ function Navbar({ setShowLogin, isLoggedIn, setIsLoggedIn, setUserRole, userRole
       if (searchQuery.trim() !== "") {
         setIsSearching(true);
         try {
-          const res = await authFetch(`${API_URL}/api/loans/search?name=${searchQuery}`);
+          const res = await authFetch(`${API_URL}/api/loans/search?name=${encodeURIComponent(searchQuery.trim())}`);
           if (res.ok) {
             const result = await res.json();
             setSearchResults(Array.isArray(result) ? result : []);

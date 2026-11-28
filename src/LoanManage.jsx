@@ -10,9 +10,13 @@ function LoanManage() {
 
   const search = async () => {
     try {
-      const res = await authFetch(`${API_URL}/api/loans/search?name=${name}`);
+      const res = await authFetch(`${API_URL}/api/loans/search?name=${encodeURIComponent(name.trim())}`);
+      if (!res.ok) {
+        alert("Error fetching data");
+        return;
+      }
       const result = await res.json();
-      setData(result);
+      setData(Array.isArray(result) ? result : []);
     } catch (error) {
       console.error(error);
       alert("Error fetching data");
@@ -165,10 +169,7 @@ function LoanManage() {
   );
 }
 
-const thStyle = { padding: "16px", fontWeight: "600", color: "var(--text-main)", fontSize: "14px", textTransform: "uppercase" };
-const tdStyle = { padding: "16px", color: "#000000", fontSize: "15px", fontWeight: "500" };
 const btnStyle = (bg) => ({ padding: "12px 30px", background: bg, color: "white", border: "none", borderRadius: "10px", fontWeight: "600", cursor: "pointer" });
-const actionBtnStyle = { padding: "6px 12px", color: "white", border: "none", borderRadius: "6px", cursor: "pointer", fontSize: "13px" };
 
 const modalOverlayStyle = { position: "fixed", top: 0, left: 0, right: 0, bottom: 0, background: "rgba(0, 0, 0, 0.6)", backdropFilter: "blur(5px)", display: "flex", justifyContent: "center", alignItems: "center", zIndex: 1000 };
 const modalStyle = { background: "#ffffff", padding: "30px", borderRadius: "16px", border: "1px solid var(--glass-border)", width: "100%", maxWidth: "400px", boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.5)" };

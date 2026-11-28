@@ -42,11 +42,13 @@ function App() {
     };
     window.addEventListener("auth:logout", handleLogout);
     return () => window.removeEventListener("auth:logout", handleLogout);
-    localStorage.setItem("isLoggedIn", isLoggedIn);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("isLoggedIn", String(isLoggedIn));
     if (!isLoggedIn) {
       localStorage.removeItem("userRole");
       localStorage.removeItem("userPhone");
-      setUserPhone("");
     }
   }, [isLoggedIn]);
 
@@ -62,6 +64,7 @@ function App() {
     const fetchRecent = async () => {
       try {
         const res = await authFetch(`${API_URL}/api/loans`);
+        if (!res.ok) return;
         const loans = await res.json();
         if (Array.isArray(loans)) {
           const list = [];

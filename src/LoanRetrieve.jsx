@@ -8,9 +8,13 @@ function LoanRetrieve() {
 
   const search = async () => {
     try {
-      const res = await authFetch(`${API_URL}/api/loans/search?name=${name}`);
+      const res = await authFetch(`${API_URL}/api/loans/search?name=${encodeURIComponent(name.trim())}`);
+      if (!res.ok) {
+        alert("Error fetching data");
+        return;
+      }
       const result = await res.json();
-      setData(result);
+      setData(Array.isArray(result) ? result : []);
     } catch (error) {
       console.error(error);
       alert("Error fetching data");

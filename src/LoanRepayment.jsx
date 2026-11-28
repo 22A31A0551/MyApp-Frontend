@@ -10,9 +10,13 @@ function LoanRepayment() {
 
   const searchLoans = async () => {
     try {
-      const res = await authFetch(`${API_URL}/api/loans/search?name=${name}`);
+      const res = await authFetch(`${API_URL}/api/loans/search?name=${encodeURIComponent(name.trim())}`);
+      if (!res.ok) {
+        alert("Error fetching loan details");
+        return;
+      }
       const result = await res.json();
-      if (result && result.length > 0) {
+      if (Array.isArray(result) && result.length > 0) {
         setLoans(result);
         setSelectedLoan(null);
       } else {
