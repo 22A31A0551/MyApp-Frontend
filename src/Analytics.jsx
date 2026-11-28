@@ -13,7 +13,7 @@ import {
 } from "recharts";
 import { calculateElapsedInterestMonths, calculateMonthlyInterestAmount } from "./interestUtils";
 
-const Analytics = ({ setPage }) => {
+const Analytics = () => {
   const [loans, setLoans] = useState([]);
   const [expiringCount, setExpiringCount] = useState(0);
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -27,8 +27,8 @@ const Analytics = ({ setPage }) => {
           authFetch(`${API_URL}/api/loans/expiring`)
         ]);
 
-        const loansData = await loansRes.json();
-        const expiringData = await expiringRes.json();
+        const loansData = loansRes.ok ? await loansRes.json() : [];
+        const expiringData = expiringRes.ok ? await expiringRes.json() : [];
 
         if (Array.isArray(loansData)) setLoans(loansData);
         if (Array.isArray(expiringData)) setExpiringCount(expiringData.length);
@@ -53,7 +53,6 @@ const Analytics = ({ setPage }) => {
   })();
 
   // Metrics Calculation (Overall Totals)
-  const allClosedLoans = loans.filter(l => l.status?.toLowerCase() === "closed");
   const allActiveLoans = loans.filter(l => l.status?.toLowerCase() !== "closed");
 
   const totalLoanAmount = allActiveLoans.reduce((sum, l) => sum + (parseFloat(l.amount) || 0), 0);

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { API_URL } from "./config";
 import { authFetch } from "./api";
-import { calculateElapsedInterestMonths, calculateMonthlyInterestAmount } from "./interestUtils";
+import { calculateMonthlyInterestAmount } from "./interestUtils";
 
 function UserDashboard({ userPhone, setSelectedLoan, setPage }) {
   const [loans, setLoans] = useState({ active: [], closed: [], expiring: [] });
@@ -17,8 +17,8 @@ function UserDashboard({ userPhone, setSelectedLoan, setPage }) {
           authFetch(`${API_URL}/api/loans/expiring`)
         ]);
 
-        const allLoans = await loansRes.json();
-        const allExpiring = await expiringRes.json();
+        const allLoans = loansRes.ok ? await loansRes.json() : [];
+        const allExpiring = expiringRes.ok ? await expiringRes.json() : [];
 
         if (Array.isArray(allLoans)) {
           const trimmedPhone = String(userPhone || "").trim();

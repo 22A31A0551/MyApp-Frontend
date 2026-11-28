@@ -12,7 +12,7 @@ function ExpiringLoans({ userRole, userPhone }) {
 
   useEffect(() => {
     authFetch(`${API_URL}/api/loans/expiring`)
-      .then(res => res.json())
+      .then(res => (res.ok ? res.json() : []))
       .then(data => {
         if (Array.isArray(data)) {
           if (userRole === "admin") {
